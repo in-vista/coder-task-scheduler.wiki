@@ -586,3 +586,36 @@ A configuration that imports multiple files each night and writes each file to t
     </Queries>
 </Configuration>
 ```
+
+## Multiple files from a directory
+A configuration that imports multiple files each night from a directory and writes each file to the database if the first import was successfull. Attention; the `SingleFile` property must be set to `true` in this case otherwise the WTS expects a resultset to use.
+
+```xml
+    <ImportFile>
+        <TimeId>1</TimeId>
+        <Order>1</Order>
+        <FileType>CSV</FileType>
+        <ResultSetName>CRMImport</ResultSetName>
+        <FilePath>C:\diretory_with_files\</FilePath>
+        <SingleFile>true</SingleFile>
+        <Separator>;</Separator>
+        <ProcessedFolder>C:\directory_with_processed_files\processed\</ProcessedFolder>
+        <AddSuffixToFileNameAfterProcessing>true</AddSuffixToFileNameAfterProcessing>
+    </ImportFile>
+
+    <Query>
+        <TimeId>1</TimeId>
+        <Order>2</Order>
+        <UseResultSet>CRMImport.Results</UseResultSet>
+        <Query><![CDATA[
+
+                INSERT INTO importtable (
+					title
+					) 
+                VALUES(
+                    [{Results[j].title csv column name can contain spaces}]
+                );
+                ]]>
+        </Query>
+    </Query>
+```
