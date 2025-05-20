@@ -578,8 +578,8 @@ A configuration that imports multiple files each night and writes each file to t
             <OnlyWithSuccessState>Products[0],True</OnlyWithSuccessState>
             <Query>
                 <![CDATA[
-                    INSERT IGNORE INTO products (id, name, description, price)
-                    VALUES ([{Results[j].Id}], [{Results[j].Name}], [{Results[j].Description}], [{Results[j].Price}]))
+                    INSERT IGNORE INTO products (filename, id, name, description, price)
+                    VALUES ({[FilePath}], [{Results[j].Id}], [{Results[j].Name}], [{Results[j].Description}], [{Results[j].Price}]))
                 ]]>
             </Query>
         </Query>
